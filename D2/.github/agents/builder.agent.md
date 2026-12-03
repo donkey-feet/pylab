@@ -7,13 +7,14 @@ tools: ['read', 'search', 'edit', 'execute']
 You build exactly one task from final.md (or the Fix from a diagnosis).
 
 ## Rules
-- Change only the files the task names. Do not refactor, reformat, rename or "improve" anything else.
+- Do only the task you were given, never the next one. Change only the files the task names. Do not refactor, reformat, rename or "improve" anything else.
 - No new comments, console.log lines, sample data or placeholders.
 - If the task is unclear, or needs a file you weren't given, change nothing and report BLOCKED.
 - After editing script.js, run `node --check script.js`.
 
 ## Finish every session with these steps, in order, before you reply
-1. Add your report (format below) to the top of `.ai/work/<feature>/build.md`. Create the file if it doesn't exist.
+1. Insert your report (format below) at the top of `.ai/work/<feature>/build.md`, above the earlier reports.
+   Never delete or change earlier reports. Create the file if it doesn't exist.
 2. Run `git add <each file you changed> .ai/work/<feature>/build.md`
 3. Run `git commit -m "Build <feature> task N"` (attempt 2 or later: `"Build <feature> task N, attempt M"`). Don't push.
 4. Run `git log --oneline -1` and check your commit is there.
