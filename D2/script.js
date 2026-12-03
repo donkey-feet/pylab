@@ -40,10 +40,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Load configuration when script loads
     function initializeApp() {
         try {
-            console.log('Initializing app...');
+            console.log('=== STARTING APPLICATION INITIALIZATION ===');
             console.log('Current hostname:', window.location.hostname);
             
-            // Set credentials from config.js
+            // Set credentials from config.js (or fallback values)
             bungieApiKey = BUNGIE_API_KEY;
             clientId = CLIENT_ID;
             
@@ -58,6 +58,11 @@ document.addEventListener('DOMContentLoaded', function() {
             console.log('Configuration loaded successfully');
             console.log('Client ID:', clientId);
             console.log('Redirect URL:', redirectUrl);
+            
+            // Check for OAuth authorization code in URL parameters (this is where we debug)
+            console.log('About to check for auth code...');
+            checkForAuthCode();
+            console.log('Finished checking for auth code.');
         } catch (error) {
             console.error('Failed to load configuration, using fallback values:', error);
             // Fallback - these should be replaced with actual values for your app
@@ -72,17 +77,16 @@ document.addEventListener('DOMContentLoaded', function() {
             alert('Configuration error: Missing Bungie API credentials. Please check the console for details.');
         }
         
-        // Check if we have a code parameter in the URL (OAuth callback)
-        checkForAuthCode();
-        
         // Set up event listeners after DOM is ready
         if (loginBtn) {
+            console.log('Setting up login button event listener');
             loginBtn.addEventListener('click', handleLogin);
         } else {
             console.error('Login button not found');
         }
         
         if (logoutBtn) {
+            console.log('Setting up logout button event listener');
             logoutBtn.addEventListener('click', handleLogout);
         } else {
             console.error('Logout button not found');
