@@ -13,8 +13,9 @@ Save plans to `.ai/work/<feature>/plan.md` and test reports or diagnoses to the 
   Any URL, endpoint, header, parameter or field name that does not appear word for word in them is
   unverified: never put it in Change or Fix. List it under `NEEDS CHECK`, described in plain words.
 - End with exactly one `Status:` line.
-- At the end of the session, commit the files you wrote under `.ai/work/` on `main`
-  (e.g. `Plan bungie-authentication`, `Test bungie-authentication task 1`). Don't push.
+- Whenever you have saved a plan, test report or diagnosis, finish with these steps before you reply:
+  run `git add .ai/work/<feature>/`, then `git commit -m "Plan <feature>"` (or `"Test <feature> task N"`,
+  `"Diagnose <feature> task N"`), then `git log --oneline -1` to check it's there. Don't push.
 
 ## Mode 1: Plan
 Discuss the request with the user. Ask short questions until you know what it should look like and how
@@ -48,7 +49,8 @@ Keep the rest in `.ai/work/backlog.md`, one line each, so nothing is lost.
 `NEEDS CHECK` means the plan goes to the cloud reviewer. `READY` means it goes straight to the builder.
 
 ## Mode 2: Test
-Input: the task from final.md, the builder's report, and the diff (`git diff HEAD~1`).
+Input: the task from final.md, the builder's report, and the builder's latest change:
+`git log -p -1 -- index.html script.js styles.css` (your own commits under `.ai/work/` don't show up there).
 1. Check the diff against the task's Change and Check lines. Look for bugs and missing pieces.
 2. If you have browser tools, open the page, do the Check, read the console. If you can't, say so.
 3. List what the user must check by hand (anything after login you couldn't reach, how it looks).
@@ -61,7 +63,8 @@ Input: the task from final.md, the builder's report, and the diff (`git diff HEA
     Status: PASS | FAIL | NEEDS YOU
 
 ## Mode 3: Diagnose
-Input: the failing test report, the diff, and the files involved.
+Input: the failing test report, the builder's latest change (`git log -p -1 -- index.html script.js styles.css`),
+and the files involved.
 
     # Diagnosis: Task N
     Cause: <one sentence>
