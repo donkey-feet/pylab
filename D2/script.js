@@ -51,6 +51,9 @@ document.addEventListener('DOMContentLoaded', function() {
             console.error('Missing Bungie API configuration. Please check your config.js file.');
             alert('Configuration error: Missing Bungie API credentials. Please check the console for details.');
         }
+        
+        // Check if we have a code parameter in the URL (OAuth callback)
+        checkForAuthCode();
     }
     
     initializeApp();
@@ -61,6 +64,45 @@ document.addEventListener('DOMContentLoaded', function() {
     itemTypeFilter.addEventListener('change', filterInventory);
     itemTierFilter.addEventListener('change', filterInventory);
 });
+
+// Check for OAuth authorization code in URL parameters
+function checkForAuthCode() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get('code');
+    
+    if (code) {
+        console.log('Authorization code received:', code);
+        // Exchange the code for a token (this would normally be done on a backend)
+        // For now, we'll just store it in localStorage as a demonstration
+        localStorage.setItem('bungie_auth_code', code);
+        // Show the user that they're logged in
+        simulateLogin();
+        // Remove the code from URL to prevent re-processing
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+}
+
+// Simulate login after receiving authorization code
+function simulateLogin() {
+    console.log('Simulating login with received authorization code');
+    
+    // Show user info section
+    userInfo.style.display = 'block';
+    loginSection.style.display = 'none';
+    inventorySection.style.display = 'block';
+    loadingSection.style.display = 'none';
+    
+    // Set a fake username for demonstration purposes
+    usernameSpan.textContent = 'Demo User';
+    
+    // In a real implementation, you would:
+    // 1. Exchange the authorization code for an access token via your backend
+    // 2. Store the token securely
+    // 3. Fetch user data from Bungie API
+    // 4. Load inventory items
+    
+    console.log('User logged in successfully');
+}
 
 // Handle login button click - redirect to Bungie OAuth
 function handleLogin() {
@@ -88,6 +130,7 @@ function handleLogout() {
     showLoginSection();
     // Clear any stored tokens or session data
     localStorage.removeItem('bungie_token');
+    localStorage.removeItem('bungie_auth_code');
     console.log('Logged out successfully');
 }
 
@@ -97,6 +140,12 @@ function showLoginSection() {
     inventorySection.style.display = 'none';
     loadingSection.style.display = 'none';
     userInfo.style.display = 'none';
+}
+
+// Placeholder functions for inventory filtering (not implemented yet)
+function filterInventory() {
+    // This would be implemented to filter the inventory items
+    console.log('Filtering inventory...');
 }
 
 // Show inventory section
