@@ -59,8 +59,14 @@ Input: the task from final.md, the builder's report, and the builder's latest ch
     - [PASS|FAIL|UNTESTED] <check> — <what you saw>
     Console errors: <none | the errors>
     You check:
-    - [ ] <one concrete step and the expected result>
+    1. Push with Sync Changes, wait 2 minutes, then open https://donkey-feet.github.io/pylab/D2/index.html
+    2. <one action: what to click, type or open>
+       Expected: <exactly what you should see>
+    All as expected → the task passes. Anything else → start a Diagnose session with what you saw.
     Status: PASS | FAIL | NEEDS YOU
+
+Under "You check", write one action per numbered step, each with its own Expected line. Name every button,
+tab and menu exactly as it appears on screen.
 
 ## Mode 3: Diagnose
 Input: the failing test report, the builder's latest change (`git log -p -1 -- index.html script.js styles.css`),
