@@ -21,6 +21,18 @@ contradicts this file, this file wins.
   the browser to `https://www.bungie.net/Platform/App/OAuth/Token/`.
 - Do not send a `scope` parameter to the authorize URL. Bungie rejects it.
   Scopes are set on the app at bungie.net/en/Application.
+- Authorize URL: `https://www.bungie.net/en/OAuth/Authorize?client_id=42903&response_type=code&state=<random>`.
+  `redirect_uri` is optional; if sent it must exactly match the registered URL, so leave it out. Bungie
+  redirects to the registered URL (the site URL above) with `?code=...&state=...`. Check that `state` matches.
+- Token exchange: `POST https://www.bungie.net/Platform/App/OAuth/Token/`, `Content-Type: application/x-www-form-urlencoded`,
+  body `grant_type=authorization_code&code=<code>&client_id=42903`. No client secret, no X-API-Key needed.
+  It answers in plain OAuth JSON, not the `{ ErrorCode, Response }` wrapper: success is `{ access_token, token_type,
+  expires_in (3600), membership_id }`; failure is HTTP 400 `{ error, error_description }`, e.g. `invalid_grant` /
+  `AuthorizationCodeInvalid`. CORS for `https://donkey-feet.github.io` was tested and works.
+- Public clients get **no refresh token**. When the token expires (1 hour), the user signs in again.
+- `GetMembershipsForCurrentUser` returns `Response.{ destinyMemberships, primaryMembershipId, bungieNetUser }`.
+  The display name is `bungieNetUser.uniqueName` (e.g. `Name#1234`); `bungieNetUser.displayName` has no `#code`.
+  Without a token it returns `ErrorCode` 99 `WebAuthRequired`.
 - Every API request needs the `X-API-Key` header. Requests for a user's data also need
   `Authorization: Bearer <access token>`.
 - Bungie responses are `{ ErrorCode, ErrorStatus, Message, Response }`. `ErrorCode === 1`
