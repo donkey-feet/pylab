@@ -1,6 +1,8 @@
 const API_KEY = 'a9f4c23a44744d78ac61aa7e0afcd815';
 const CLIENT_ID = '42903';
 
+let currentAccount = null;
+
 function getSession() {
     const sessionStr = localStorage.getItem('bungie_session');
     if (!sessionStr) return null;
@@ -37,6 +39,67 @@ async function showUser() {
     document.getElementById('user-name').textContent = data.Response.bungieNetUser.uniqueName;
     document.getElementById('sign-in').hidden = true;
     document.getElementById('sign-out').hidden = false;
+    
+    // Clear the account select
+    const select = document.getElementById('account-select');
+    select.replaceChildren();
+    
+    // Add accounts to the dropdown
+    for (const m of data.Response.destinyMemberships) {
+        const option = document.createElement('option');
+        option.value = m.membershipId + ':' + m.membershipType;
+        option.textContent = m.displayName;
+        
+        // Handle cross save
+        if (m.crossSaveOverride !== 0 && m.crossSaveOverride !== m.membershipType) {
+            option.textContent += ' (cross save: inactive)';
+        }
+        
+        select.appendChild(option);
+    }
+    
+    // Determine preselected account
+    let preselected = null;
+    const savedAccount = localStorage.getItem('bungie_account');
+    if (savedAccount) {
+        const parsed = JSON.parse(savedAccount);
+        for (const option of select.options) {
+            if (option.value === parsed.membershipId + ':' + parsed.membershipType) {
+                preselected = option;
+                break;
+            }
+        }
+    }
+    
+    // If no saved account or saved account not found, use primary membership
+    if (!preselected && data.Response.primaryMembershipId) {
+        for (const option of select.options) {
+            if (option.value.startsWith(data.Response.primaryMembershipId + ':')) {
+                preselected = option;
+                break;
+            }
+        }
+    }
+    
+    // If no primary membership or no match, use first option
+    if (!preselected) {
+        preselected = select.options[0];
+    }
+    
+    // Select the preselected account and save it
+    preselected.selected = true;
+    const parts = preselected.value.split(':');
+    currentAccount = { 
+        membershipId: parts[0], 
+        membershipType: Number(parts[1]) 
+    };
+    localStorage.setItem('bungie_account', JSON.stringify(currentAccount));
+    
+    // Show the account dropdown
+    select.hidden = false;
+    
+    // Load profile for the preselected account
+    await loadProfile();
 }
 
 async function exchangeCode(code) {
@@ -116,6 +179,15 @@ function signOut() {
     document.getElementById('error').textContent = '';
     document.getElementById('sign-in').hidden = false;
     document.getElementById('sign-out').hidden = true;
+    
+    // Clear account dropdown and characters
+    const select = document.getElementById('account-select');
+    select.replaceChildren();
+    select.hidden = true;
+    
+    document.getElementById('characters').replaceChildren();
+    
+    currentAccount = null;
 }
 
 // Handle storage events for session changes across tabs
@@ -127,6 +199,15 @@ window.addEventListener('storage', e => {
             document.getElementById('error').textContent = '';
             document.getElementById('sign-in').hidden = false;
             document.getElementById('sign-out').hidden = true;
+            
+            // Clear account dropdown and characters
+            const select = document.getElementById('account-select');
+            select.replaceChildren();
+            select.hidden = true;
+            
+            document.getElementById('characters').replaceChildren();
+            
+            currentAccount = null;
         } else {
             // Session was updated, show the user
             showUser();
