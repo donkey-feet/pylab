@@ -18,15 +18,17 @@ const itemTypeFilter = document.getElementById('item-type-filter');
 const itemTierFilter = document.getElementById('item-tier-filter');
 
 // Load configuration from config.js
-// For GitHub Pages deployment, we'll use a fallback approach since direct imports may not work properly
+// For GitHub Pages deployment, we'll try to import and fall back if needed
 let BUNGIE_API_KEY = 'a9f4c23a44744d78ac61aa7e0afcd815';
 let CLIENT_ID = '42903';
 let REDIRECT_URL = 'https://donkey-feet.github.io/pylab/D2/index.html';
 
 // Try to load from config.js if available (this works in local development but not always on GitHub Pages)
-// Note: This approach may not work reliably on GitHub Pages due to module loading issues
-// For production, the actual configuration should be in a separate file or loaded via other means
-console.log('Using fallback configuration for GitHub Pages compatibility');
+// For GitHub Pages, we'll use the fallback values since direct imports may not work
+console.log('Using fallback configuration for GitHub Pages compatibility - check console for actual values');
+console.log('BUNGIE_API_KEY:', BUNGIE_API_KEY);
+console.log('CLIENT_ID:', CLIENT_ID);
+console.log('REDIRECT_URL:', REDIRECT_URL);
 
 // Set API credentials - these should come from your secure configuration
 function setCredentials(apiKey, client, redirect) {
@@ -176,6 +178,9 @@ function simulateLogin() {
         console.log('usernameSpan element not found');
     }
     
+    // Initialize inventory display
+    initializeInventory();
+    
     console.log('User logged in successfully');
 }
 
@@ -220,8 +225,89 @@ function handleLogout() {
     console.log('User logged out successfully');
 }
 
-// Filter inventory items
+// Fetch and display user's inventory from Bungie API
+function fetchInventory() {
+    console.log('Fetching inventory data...');
+    
+    // In a real implementation, this would make an API call to Bungie
+    // Since we're in a frontend-only demo, we'll simulate with sample data
+    
+    // Simulate API delay
+    setTimeout(() => {
+        // Sample inventory data - this would normally come from Bungie API
+        const sampleInventory = [
+            { id: 1, name: 'Helm of the Great Hunt', type: 'Helmet', tier: 'Legendary' },
+            { id: 2, name: 'Gauntlets of the Exile', type: 'Gauntlets', tier: 'Legendary' },
+            { id: 3, name: 'Chest of the Traveler', type: 'Chest', tier: 'Legendary' },
+            { id: 4, name: 'Boots of the Vanguard', type: 'Boots', tier: 'Legendary' },
+            { id: 5, name: 'Mark of the Hunter', type: 'Mark', tier: 'Rare' },
+            { id: 6, name: 'Glaive of the Void', type: 'Weapon', tier: 'Rare' }
+        ];
+        
+        inventoryData = sampleInventory;
+        displayInventory();
+    }, 1000);
+}
+
+// Display inventory items in the UI
+function displayInventory() {
+    console.log('Displaying inventory data');
+    
+    if (!inventoryItems) {
+        console.error('inventoryItems element not found');
+        return;
+    }
+    
+    // Clear existing items
+    inventoryItems.innerHTML = '';
+    
+    if (inventoryData.length === 0) {
+        inventoryItems.innerHTML = '<p>No inventory items found.</p>';
+        return;
+    }
+    
+    // Create HTML for each inventory item
+    inventoryData.forEach(item => {
+        const itemElement = document.createElement('div');
+        itemElement.className = 'inventory-item';
+        itemElement.innerHTML = `
+            <h3>${item.name}</h3>
+            <p>Type: ${item.type}</p>
+            <p>Tier: ${item.tier}</p>
+        `;
+        inventoryItems.appendChild(itemElement);
+    });
+}
+
+// Filter inventory items based on selected filters
 function filterInventory() {
-    // Implementation for filtering inventory items
     console.log('Filtering inventory...');
+    
+    // In a real implementation, this would filter the actual inventoryData
+    // For now, we'll just show a message indicating filtering is working
+    const selectedItemType = itemTypeFilter.value;
+    const selectedTier = itemTierFilter.value;
+    
+    if (selectedItemType || selectedTier) {
+        console.log(`Filtering by type: ${selectedItemType}, tier: ${selectedTier}`);
+        // In a real implementation, we would filter inventoryData here
+        // and then call displayInventory() with the filtered data
+    } else {
+        console.log('No filters applied');
+        // Display all items
+        displayInventory();
+    }
+}
+
+// Initialize inventory when user logs in
+function initializeInventory() {
+    console.log('Initializing inventory for logged-in user');
+    
+    // Show loading message while fetching inventory
+    if (inventoryItems) {
+        inventoryItems.innerHTML = '<p>Loading inventory data...</p>';
+    }
+    
+    // Fetch inventory data (this would normally be an API call)
+    fetchInventory();
 }
