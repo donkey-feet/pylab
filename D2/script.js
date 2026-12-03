@@ -1,6 +1,44 @@
 const API_KEY = 'a9f4c23a44744d78ac61aa7e0afcd815';
 const CLIENT_ID = '42903';
 
+function getSession() {
+    const sessionStr = localStorage.getItem('bungie_session');
+    if (!sessionStr) return null;
+    
+    const session = JSON.parse(sessionStr);
+    
+    if (session.expiresAt <= Date.now()) {
+        localStorage.removeItem('bungie_session');
+        document.getElementById('error').textContent = 'Session expired, please sign in again';
+        return null;
+    }
+    
+    return session;
+}
+
+async function showUser() {
+    const session = getSession();
+    if (!session) return;
+    
+    const response = await fetch('https://www.bungie.net/Platform/User/GetMembershipsForCurrentUser/', {
+        headers: {
+            'X-API-Key': API_KEY,
+            'Authorization': 'Bearer ' + session.accessToken
+        }
+    });
+    
+    const data = await response.json();
+    
+    if (data.ErrorCode !== 1) {
+        document.getElementById('error').textContent = data.Message;
+        return;
+    }
+    
+    document.getElementById('user-name').textContent = data.Response.bungieNetUser.uniqueName;
+    document.getElementById('sign-in').hidden = true;
+    document.getElementById('sign-out').hidden = false;
+}
+
 async function exchangeCode(code) {
     const response = await fetch('https://www.bungie.net/Platform/App/OAuth/Token/', {
         method: 'POST',
@@ -25,6 +63,9 @@ async function exchangeCode(code) {
         accessToken: data.access_token,
         expiresAt: Date.now() + data.expires_in * 1000
     }));
+    
+    // Show the user after successful token exchange
+    showUser();
 }
 
 function handleAuthReturn() {
@@ -69,7 +110,40 @@ function signIn() {
     window.open(url, '_blank');
 }
 
+function signOut() {
+    localStorage.removeItem('bungie_session');
+    document.getElementById('user-name').textContent = '';
+    document.getElementById('error').textContent = '';
+    document.getElementById('sign-in').hidden = false;
+    document.getElementById('sign-out').hidden = true;
+}
+
+// Handle storage events for session changes across tabs
+window.addEventListener('storage', e => {
+    if (e.key === 'bungie_session') {
+        if (e.newValue === null) {
+            // Session was removed, reset the page
+            document.getElementById('user-name').textContent = '';
+            document.getElementById('error').textContent = '';
+            document.getElementById('sign-in').hidden = false;
+            document.getElementById('sign-out').hidden = true;
+        } else {
+            // Session was updated, show the user
+            showUser();
+        }
+    }
+});
+
 document.getElementById('sign-in').addEventListener('click', signIn);
+document.getElementById('sign-out').addEventListener('click', signOut);
 
 // Handle authentication return on page load
 handleAuthReturn();
+
+// Show user if already signed in
+window.addEventListener('load', () => {
+    const session = getSession();
+    if (session) {
+        showUser();
+    }
+});
