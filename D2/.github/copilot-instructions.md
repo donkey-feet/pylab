@@ -7,6 +7,6 @@ The most important points:
 
 - This is a static GitHub Pages site with no server. Browsers can call the Bungie API
   directly. Never say a backend or proxy is needed.
-- Never add sample, demo or placeholder data. Show real errors with `showError()`.
+- Never add sample, demo or placeholder data. Show real errors on the page.
 - Make the smallest change that does the task, in only the files it needs.
 - If you aren't sure something is true, say so and say how to check it. Don't guess.

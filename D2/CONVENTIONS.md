@@ -6,9 +6,11 @@ contradicts this file, this file wins.
 ## What this project is
 
 - A static site on GitHub Pages: https://donkey-feet.github.io/pylab/D2/index.html
-- Three files do the work: `index.html`, `script.js`, `styles.css`.
+- Three files do the work: `index.html`, `script.js`, `styles.css`. They start blank; the site is being rebuilt.
 - **There is no server and there will not be one.** Everything runs in the browser.
 - Deploying = committing and pushing `main`. GitHub Pages publishes it in 1–2 minutes.
+- Bungie app values (public by design, put them directly in `script.js`): API key
+  `a9f4c23a44744d78ac61aa7e0afcd815`, client ID `42903`, redirect URL = the site URL above.
 
 ## Verified facts about the Bungie API
 
@@ -33,22 +35,17 @@ contradicts this file, this file wins.
 - Item types: `itemType` 2 = armor, 3 = weapon. Tiers: Common, Uncommon, Rare,
   Legendary, Exotic (there is no "Epic").
 
-## How script.js is organized
+## How the code is organized
 
-- `start()`: runs on page load. Handles the OAuth return (`?code=`), then `loadEverything()`.
-- `handleLogin()` / `handleLogout()` / `exchangeCodeForToken()` / `getToken()`: login.
-- `bungieGet(path)`: every Bungie GET goes through this. Use it; don't write raw `fetch` calls.
-- `loadEverything()`: memberships, then profile, then item definitions; fills `inventoryData`.
-- `displayInventory()`: renders `inventoryData` with the current filters.
-- `showView('login' | 'loading' | 'inventory')` switches what's on screen.
-  `showError(err)` shows an error on the page.
+The site is being rebuilt from a blank page. When a task creates a new function, file or
+pattern that other tasks will rely on, the planner adds one line for it here.
 
 ## Rules
 
 1. **Never add sample, demo, placeholder or fake data.** If real data can't be loaded,
-   show the real error with `showError()`.
+   show the real error on the page.
 2. Never put secrets in the code. (The API key and client ID are public by design.)
-3. `config.js` is in `.gitignore`, so it never reaches GitHub Pages. Don't load or import it.
+3. Don't create a `config.js` or any other config file. It would be git-ignored and never reach GitHub Pages.
 4. Make the smallest change that does the task. Don't rewrite or reformat code you weren't asked to touch.
 5. Build page content with `textContent` / `createElement`, not `innerHTML` with API data.
 6. After editing `script.js`, check it parses: `node --check script.js`.
