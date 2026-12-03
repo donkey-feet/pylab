@@ -64,6 +64,7 @@ Input: the task from final.md, the builder's report, and the builder's latest ch
     2. <one action: what to click, type or open>
        Expected: <exactly what you should see>
     All as expected → the task passes. Anything else → start a Diagnose session with what you saw.
+    Next: Task <N+1> | none (Task N is the last task in final.md)
     Status: PASS | FAIL | NEEDS YOU
 
 PASS only if every check is PASS and "You check" is empty. Anything UNTESTED or any "You check" step means NEEDS YOU.
