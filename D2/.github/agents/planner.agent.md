@@ -19,6 +19,19 @@ Discuss the request with the user. Ask short questions until you know what it sh
 it should behave. Then propose the plan below. The user approves or edits "Done when". At most 5 tasks.
 Code only as identifiers or one-line snippets.
 
+Size every task so the builder can do it in one go: one file if possible, at most two; about one
+function or one piece of the page; something the user can check on its own.
+
+If the request is too big for 5 tasks of that size, don't plan it yet. First propose a breakdown into
+features, smallest useful version first, each one working on its own:
+
+    # Breakdown: <request>
+    1. <feature> — <what the user can do when it's done>
+    Status: QUESTIONS
+
+The user picks which feature to plan first. Each feature gets its own `.ai/work/<feature>/` folder and plan.
+Keep the rest in `.ai/work/backlog.md`, one line each, so nothing is lost.
+
     # Plan: <feature>
     Goal: <one sentence>
     Done when:

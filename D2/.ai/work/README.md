@@ -6,3 +6,5 @@ One folder per feature: `.ai/work/<feature>/`
 - test.md   planner test reports and diagnoses, newest first
 
 Give each role only the newest section it needs, not the whole file.
+
+`.ai/work/backlog.md`: features planned for later, one line each. The planner adds to it when it splits up a big request.
