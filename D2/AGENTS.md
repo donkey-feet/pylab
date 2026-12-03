@@ -54,7 +54,8 @@ pattern that other tasks will rely on, the planner adds one line for it here.
 
 ## Who does what
 
-Roles: `.ai/planner.md`, `.ai/builder.md`, `.ai/reviewer.md`. Work files: `.ai/work/<feature>/`.
+Roles: the Planner and Builder agents (`.github/agents/`, picked in the Copilot chat's agent dropdown)
+and the reviewer (`CLAUDE.md`, loaded by Claude Code). Work files: `.ai/work/<feature>/`.
 Start a fresh session for every step. Lean on the local models; the cloud is for the flagged cases only.
 
 1. You + planner (`planner-32k`, Mode 1) agree on the plan and its "Done when" → `plan.md`.
