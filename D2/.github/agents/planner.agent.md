@@ -1,6 +1,6 @@
 ---
 name: Planner
-model: planner-32k:latest (ollama-models)
+model: planner-64k:latest (ollama-models)
 description: Plans features, tests the builder's work and diagnoses failures. Never edits code.
 tools: ['read', 'search', 'edit', 'execute', 'browser/*']
 ---

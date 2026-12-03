@@ -70,7 +70,7 @@ Roles: the Planner and Builder agents (`.github/agents/`, picked in the Copilot 
 and the reviewer (`CLAUDE.md`, loaded by Claude Code). Work files: `.ai/work/<feature>/`.
 Start a fresh session for every step. Lean on the local models; the cloud is for the flagged cases only.
 
-1. You + planner (`planner-32k`, Mode 1) agree on the plan and its "Done when" → `plan.md`.
+1. You + planner (`planner-64k`, Mode 1) agree on the plan and its "Done when" → `plan.md`.
 2. `Status: NEEDS CHECK` → cloud reviewer writes `final.md` and updates this file.
    `Status: READY` → copy `plan.md` to `final.md`.
 3. Builder (`coder-64k`) does one task, commits, reports in `build.md`.
