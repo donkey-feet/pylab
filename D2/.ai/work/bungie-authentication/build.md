@@ -1,5 +1,11 @@
 # Build: Task 2, attempt 1
-Changed: script.js
-Issues: none
+Changed: script.js: added exchangeCode() and handleAuthReturn(), called on page load
+Issues: built by the Planner agent by mistake, not the Builder; it overwrote the Task 1 report (restored below)
 Status: DONE
+
+# Build: Task 1, attempt 1
+Changed:
+index.html: added sign-in button, user-name span, hidden sign-out button, error paragraph
+script.js: added API_KEY, CLIENT_ID and signIn(), which opens the Bungie authorize URL in a new tab
+Issues: builder skipped its report and commit; reviewer wrote this report and committed the builder's changes
 Status: DONE
