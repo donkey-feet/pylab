@@ -33,7 +33,12 @@ document.addEventListener('DOMContentLoaded', function() {
             // These are the default values that will work with the current setup
             bungieApiKey = 'a9f4c23a44744d78ac61aa7e0afcd815';
             clientId = '42903';
-            redirectUrl = 'https://donkey-feet.github.io/pylab/D2/index.html';
+            // For local development, we'll use localhost instead of GitHub Pages
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                redirectUrl = 'http://localhost:8080/index.html';
+            } else {
+                redirectUrl = 'https://donkey-feet.github.io/pylab/D2/index.html';
+            }
             
             console.log('Configuration loaded successfully');
             console.log('Client ID:', clientId);
@@ -54,15 +59,34 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Check if we have a code parameter in the URL (OAuth callback)
         checkForAuthCode();
+        
+        // Set up event listeners after DOM is ready
+        if (loginBtn) {
+            loginBtn.addEventListener('click', handleLogin);
+        } else {
+            console.error('Login button not found');
+        }
+        
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', handleLogout);
+        } else {
+            console.error('Logout button not found');
+        }
+        
+        if (itemTypeFilter) {
+            itemTypeFilter.addEventListener('change', filterInventory);
+        } else {
+            console.error('Item type filter not found');
+        }
+        
+        if (itemTierFilter) {
+            itemTierFilter.addEventListener('change', filterInventory);
+        } else {
+            console.error('Item tier filter not found');
+        }
     }
     
     initializeApp();
-    
-    // Event Listeners - Moved to be after DOM is loaded
-    loginBtn.addEventListener('click', handleLogin);
-    logoutBtn.addEventListener('click', handleLogout);
-    itemTypeFilter.addEventListener('change', filterInventory);
-    itemTierFilter.addEventListener('change', filterInventory);
 });
 
 // Check for OAuth authorization code in URL parameters
