@@ -1,3 +1,21 @@
+# Test: Task 3, attempt 1
+- [PASS] getSession() parses bungie_session, returns null if missing, removes expired session and shows "Session expired, please sign in again" in #error — matches plan Change bullet 1
+- [PASS] showUser() fetches GetMembershipsForCurrentUser with X-API-Key and Bearer token, shows Message on ErrorCode !== 1, sets #user-name to Response.bungieNetUser.uniqueName, hides #sign-in, shows #sign-out — matches plan Change bullet 2
+- [PASS] showUser() called after exchangeCode succeeds and on window load when getSession() returns a session — matches plan Change bullet 3
+- [PASS] storage listener on bungie_session: newValue null resets page, newValue non-null calls showUser() — matches plan Change bullet 4
+- [PASS] node --check script.js passes
+- [UNTESTED] After approving in the new tab, the original tab shows the user's Bungie name (requires live OAuth flow)
+- [UNTESTED] Refreshing the page still shows the user's name (requires a saved session in localStorage)
+Console errors: none (syntax check only; no browser available)
+You check:
+1. Push with Sync Changes, wait 2 minutes, then open https://donkey-feet.github.io/pylab/D2/index.html
+2. Click "Sign in with Bungie" — a new tab opens on bungie.net. Log in and approve.
+   Expected: the new tab shows your Bungie name (e.g. Name#1234) and a "Sign out" button; the original tab also shows the same name and "Sign out" button (updates automatically via storage event).
+3. Refresh the original tab.
+   Expected: your name and the "Sign out" button are still shown without re-signing-in.
+All as expected → the task passes. Anything else → start a Diagnose session with what you saw.
+Status: NEEDS YOU
+
 # Test: Task 2, attempt 1
 - [PASS] error and state-mismatch paths show a message in #error: read in the diff
 - [UNTESTED] token exchange after a real Bungie sign-in: needs the live site
