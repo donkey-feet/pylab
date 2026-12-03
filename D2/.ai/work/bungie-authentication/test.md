@@ -1,3 +1,24 @@
+# Test: Task 4, attempt 1
+Note: Task 4 was built in the same commit as Task 3 (c3f15ad); there is no separate diff to inspect, so the checks below read from that diff.
+- [PASS] signOut() removes bungie_session, clears #user-name and #error, shows #sign-in, hides #sign-out — script.js signOut(), matches plan Change bullet 1
+- [PASS] #sign-out click wired to signOut() — document.getElementById('sign-out').addEventListener('click', signOut), matches plan Change bullet 1
+- [PASS] storage listener resets the page when bungie_session is removed (e.newValue === null) — window 'storage' listener, matches plan Change bullet 2
+- [PASS] node --check script.js passes
+- [UNTESTED] Clicking "Sign out" on the live site clears the session and brings back the "Sign in with Bungie" button (requires a real signed-in session)
+- [UNTESTED] Signing out in one tab resets other open tabs (storage event, requires two tabs with a live session)
+Console errors: none (syntax check only; no browser available)
+You check:
+1. Push with Sync Changes, wait 2 minutes, then open https://donkey-feet.github.io/pylab/D2/index.html
+2. Click "Sign in with Bungie", approve on bungie.net.
+   Expected: your Bungie name (e.g. Name#1234) is shown and the button now reads "Sign out".
+3. Click "Sign out".
+   Expected: the name and any error text disappear, the "Sign in with Bungie" button is back, "Sign out" is gone; DevTools, Application, Local Storage has no bungie_session.
+4. Open a second tab on the same site (both showing your signed-in name), then click "Sign out" in one tab.
+   Expected: the other tab updates by itself — name gone, "Sign in with Bungie" button back.
+All as expected → the task passes. Anything else → start a Diagnose session with what you saw.
+Next: none (Task 4 is the last task in final.md)
+Status: NEEDS YOU
+
 # Test: Task 3, attempt 1
 - [PASS] getSession() parses bungie_session, returns null if missing, removes expired session and shows "Session expired, please sign in again" in #error — matches plan Change bullet 1
 - [PASS] showUser() fetches GetMembershipsForCurrentUser with X-API-Key and Bearer token, shows Message on ErrorCode !== 1, sets #user-name to Response.bungieNetUser.uniqueName, hides #sign-in, shows #sign-out — matches plan Change bullet 2
