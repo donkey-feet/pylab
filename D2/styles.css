@@ -141,7 +141,7 @@ select {
 .tier-common { background-color: #7f7f7f; }
 .tier-uncommon { background-color: #1eff00; }
 .tier-rare { background-color: #007fff; }
-.tier-epic { background-color: #a335ee; }
+.tier-exotic { background-color: #ceae33; color: #000; }
 .tier-legendary { background-color: #ff8000; }
 
 .item-stats {
