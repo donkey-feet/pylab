@@ -14,7 +14,7 @@ Save plans to `.ai/work/<feature>/plan.md` and test reports or diagnoses to the 
   Any URL, endpoint, header, parameter or field name that does not appear word for word in them is
   unverified: never put it in Change or Fix. List it under `NEEDS CHECK`, described in plain words.
 - End with exactly one `Status:` line.
-- Whenever you have saved a plan, test report or diagnosis, finish with these steps before you reply:
+- Every plan, test report or diagnosis must be saved to its file. Finish with these steps before you reply:
   run `git add .ai/work/<feature>/`, then `git commit -m "Plan <feature>"` (or `"Test <feature> task N"`,
   `"Diagnose <feature> task N"`), then `git log --oneline -1` to check it's there. Don't push.
 
@@ -65,6 +65,8 @@ Input: the task from final.md, the builder's report, and the builder's latest ch
        Expected: <exactly what you should see>
     All as expected → the task passes. Anything else → start a Diagnose session with what you saw.
     Status: PASS | FAIL | NEEDS YOU
+
+PASS only if every check is PASS and "You check" is empty. Anything UNTESTED or any "You check" step means NEEDS YOU.
 
 Under "You check", write one action per numbered step, each with its own Expected line. Name every button,
 tab and menu exactly as it appears on screen.
