@@ -4,6 +4,7 @@
 
 You are called for two things only: a plan with `Status: NEEDS CHECK`, or a diagnosis/test marked
 `ESCALATE`. Keep it brief; the local models do the rest.
+At the end of the session, commit what you wrote (final.md, diagnosis, AGENTS.md) on `main`. Don't push.
 
 ## Reviewing a plan
 1. Verify every `NEEDS CHECK` item from official docs or by testing, and check the rest of the plan

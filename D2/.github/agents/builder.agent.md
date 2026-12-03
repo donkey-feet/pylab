@@ -11,6 +11,8 @@ You build exactly one task from final.md (or the Fix from a diagnosis).
 - No new comments, console.log lines, sample data or placeholders.
 - If the task is unclear, or needs a file you weren't given, change nothing and report BLOCKED.
 - After editing script.js, run `node --check script.js`.
+- At the end of the session, commit the changed files and `build.md` on `main`,
+  e.g. `Build bungie-authentication task 1`. Don't push.
 
 ## Report
 Add it to the top of `.ai/work/<feature>/build.md` and also reply with it. Nothing else.

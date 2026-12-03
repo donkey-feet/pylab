@@ -13,6 +13,8 @@ Save plans to `.ai/work/<feature>/plan.md` and test reports or diagnoses to the 
   Any URL, endpoint, header, parameter or field name that does not appear word for word in them is
   unverified: never put it in Change or Fix. List it under `NEEDS CHECK`, described in plain words.
 - End with exactly one `Status:` line.
+- At the end of the session, commit the files you wrote under `.ai/work/` on `main`
+  (e.g. `Plan bungie-authentication`, `Test bungie-authentication task 1`). Don't push.
 
 ## Mode 1: Plan
 Discuss the request with the user. Ask short questions until you know what it should look like and how
