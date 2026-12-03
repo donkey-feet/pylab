@@ -1,5 +1,6 @@
 ---
 name: Builder
+model: coder-64k:latest (ollama-models)
 description: Builds exactly one task from a final plan and reports what changed.
 tools: ['read', 'search', 'edit', 'execute']
 ---
