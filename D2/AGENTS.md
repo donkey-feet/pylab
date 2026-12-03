@@ -74,6 +74,7 @@ Start a fresh session for every step. Lean on the local models; the cloud is for
 2. `Status: NEEDS CHECK` → cloud reviewer writes `final.md` and updates this file.
    `Status: READY` → copy `plan.md` to `final.md`.
 3. Builder (`coder-64k`) does one task, commits, reports in `build.md`.
+   Or planner Mode 4 ("Do Task N") runs the Builder as a subagent, then tests it: steps 3 and 4 in one chat.
 4. Planner (Mode 2) tests it → `test.md`. `NEEDS YOU` → you do the "You check" list.
 5. FAIL → planner (Mode 3) diagnoses → builder retries.
    Second failure, or `ESCALATE` → cloud reviewer diagnoses → builder.
