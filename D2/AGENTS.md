@@ -46,6 +46,26 @@ contradicts this file, this file wins.
     an item's name, icon, type and tier. Results are cached in `localStorage`.
 - Item types: `itemType` 2 = armor, 3 = weapon. Tiers: Common, Uncommon, Rare,
   Legendary, Exotic (there is no "Epic").
+- 64-bit IDs (`membershipId`, `characterId`, `itemInstanceId`, `primaryMembershipId`) are JSON strings. Keep them as strings.
+  Hashes (`itemHash`, `classHash`) and enums (`membershipType`, `classType`) are numbers.
+- `destinyMemberships[]` entries: `membershipId`, `membershipType`, `displayName`, `crossSaveOverride`,
+  `bungieGlobalDisplayName`, `bungieGlobalDisplayNameCode`. `primaryMembershipId` can be missing.
+  If `crossSaveOverride !== 0 && crossSaveOverride !== membershipType`, that account is overridden by cross save
+  and its Profile returns ErrorCode 1601 `DestinyAccountNotFound`.
+- membershipType: 1 Xbox, 2 PlayStation, 3 Steam, 5 Stadia, 6 Epic, 10 Demon, 254 BungieNext.
+- Profile components come wrapped as `{ data, privacy }`. Without access, only `privacy` is present (no `data`).
+  Paths in `Response`: 102 `profileInventory.data.items[]`; 200 `characters.data[characterId]`;
+  201 `characterInventories.data[characterId].items[]`; 205 `characterEquipment.data[characterId].items[]`;
+  300 `itemComponents.instances.data[itemInstanceId]`. `*.data` dictionaries are objects keyed by ID, not arrays.
+- Item entries (102/201/205): `itemHash`, `itemInstanceId`, `bucketHash`, `location`, `state`, `quantity`.
+- Character (200): no name field. Use `classType` 0 Titan, 1 Hunter, 2 Warlock; `light` = character power;
+  also `emblemPath`, `emblemBackgroundPath`, `dateLastPlayed`.
+- Item instance (300): power is `primaryStat.value` (armor and weapons); also `isEquipped`, `damageType`, `gearTier`.
+- Equipped items (205) also include ghost, sparrow, ship, subclass, emblem, emotes, finishers, clan banner.
+  Filter by the definition's `itemType`.
+- Item definition: `displayProperties.name`, `displayProperties.icon` (path; prefix `https://www.bungie.net`),
+  `inventory.tierTypeName` (e.g. `Legendary`, `Exotic`), `itemType`, `itemTypeDisplayName` (e.g. `Rocket Launcher`).
+  The definition endpoint needs only `X-API-Key`. An unknown hash returns ErrorCode 1 with no `Response`.
 
 ## How the code is organized
 
