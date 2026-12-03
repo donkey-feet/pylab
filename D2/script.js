@@ -17,6 +17,9 @@ const inventoryItems = document.getElementById('inventory-items');
 const itemTypeFilter = document.getElementById('item-type-filter');
 const itemTierFilter = document.getElementById('item-tier-filter');
 
+// Load configuration from config.js
+import { BUNGIE_API_KEY, CLIENT_ID, REDIRECT_URL } from './config.js';
+
 // Set API credentials - these should come from your secure configuration
 function setCredentials(apiKey, client, redirect) {
     bungieApiKey = apiKey;
@@ -32,16 +35,16 @@ document.addEventListener('DOMContentLoaded', function() {
             console.log('Initializing app...');
             console.log('Current hostname:', window.location.hostname);
             
-            // Set fallback values for GitHub Pages deployment
-            bungieApiKey = 'a9f4c23a44744d78ac61aa7e0afcd815';
-            clientId = '42903';
+            // Set credentials from config.js
+            bungieApiKey = BUNGIE_API_KEY;
+            clientId = CLIENT_ID;
             
             // For local development, we'll use localhost instead of GitHub Pages
             if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
                 redirectUrl = 'http://localhost:8080/index.html';
             } else {
-                // For GitHub Pages deployment, use the actual GitHub Pages URL
-                redirectUrl = 'https://donkey-feet.github.io/pylab/D2/index.html';
+                // For GitHub Pages deployment, use the actual GitHub Pages URL from config
+                redirectUrl = REDIRECT_URL;
             }
             
             console.log('Configuration loaded successfully');
