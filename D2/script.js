@@ -193,7 +193,8 @@ function handleLogin() {
     }
     
     // Redirect to Bungie's OAuth endpoint with your credentials
-    const authUrl = `https://www.bungie.net/en/OAuth/Authorize?client_id=${clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUrl)}&scope=ReadUserData`;
+    // Note: Bungie doesn't allow specifying scope parameter, it's configured on the app registration
+    const authUrl = `https://www.bungie.net/en/OAuth/Authorize?client_id=${clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUrl)}`;
     
     console.log('Redirecting to:', authUrl);
     
