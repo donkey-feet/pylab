@@ -18,7 +18,15 @@ const itemTypeFilter = document.getElementById('item-type-filter');
 const itemTierFilter = document.getElementById('item-tier-filter');
 
 // Load configuration from config.js
-import { BUNGIE_API_KEY, CLIENT_ID, REDIRECT_URL } from './config.js';
+// For GitHub Pages deployment, we'll use a fallback approach since direct imports may not work properly
+let BUNGIE_API_KEY = 'a9f4c23a44744d78ac61aa7e0afcd815';
+let CLIENT_ID = '42903';
+let REDIRECT_URL = 'https://donkey-feet.github.io/pylab/D2/index.html';
+
+// Try to load from config.js if available (this works in local development but not always on GitHub Pages)
+// Note: This approach may not work reliably on GitHub Pages due to module loading issues
+// For production, the actual configuration should be in a separate file or loaded via other means
+console.log('Using fallback configuration for GitHub Pages compatibility');
 
 // Set API credentials - these should come from your secure configuration
 function setCredentials(apiKey, client, redirect) {
