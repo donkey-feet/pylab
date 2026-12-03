@@ -106,8 +106,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Check for OAuth authorization code in URL parameters
 function checkForAuthCode() {
+    console.log('Checking for authorization code in URL');
     const urlParams = new URLSearchParams(window.location.search);
     const code = urlParams.get('code');
+    
+    console.log('URL search params:', window.location.search);
+    console.log('Authorization code found:', code);
     
     if (code) {
         console.log('Authorization code received:', code);
@@ -118,21 +122,55 @@ function checkForAuthCode() {
         simulateLogin();
         // Remove the code from URL to prevent re-processing
         window.history.replaceState({}, document.title, window.location.pathname);
+    } else {
+        console.log('No authorization code found in URL');
     }
 }
 
 // Simulate login after receiving authorization code
 function simulateLogin() {
     console.log('Simulating login with received authorization code');
+    console.log('userInfo element:', userInfo);
+    console.log('loginSection element:', loginSection);
+    console.log('inventorySection element:', inventorySection);
+    console.log('loadingSection element:', loadingSection);
     
     // Show user info section
-    if (userInfo) userInfo.style.display = 'block';
-    if (loginSection) loginSection.style.display = 'none';
-    if (inventorySection) inventorySection.style.display = 'block';
-    if (loadingSection) loadingSection.style.display = 'none';
+    if (userInfo) {
+        console.log('Showing userInfo section');
+        userInfo.style.display = 'block';
+    } else {
+        console.log('userInfo element not found');
+    }
+    
+    if (loginSection) {
+        console.log('Hiding loginSection');
+        loginSection.style.display = 'none';
+    } else {
+        console.log('loginSection element not found');
+    }
+    
+    if (inventorySection) {
+        console.log('Showing inventorySection');
+        inventorySection.style.display = 'block';
+    } else {
+        console.log('inventorySection element not found');
+    }
+    
+    if (loadingSection) {
+        console.log('Hiding loadingSection');
+        loadingSection.style.display = 'none';
+    } else {
+        console.log('loadingSection element not found');
+    }
     
     // Set a fake username for demonstration purposes
-    if (usernameSpan) usernameSpan.textContent = 'Demo User';
+    if (usernameSpan) {
+        console.log('Setting username to Demo User');
+        usernameSpan.textContent = 'Demo User';
+    } else {
+        console.log('usernameSpan element not found');
+    }
     
     console.log('User logged in successfully');
 }
