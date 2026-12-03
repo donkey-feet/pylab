@@ -10,6 +10,7 @@ You build exactly one task from final.md (or the Fix from a diagnosis).
 - Do only the task you were given, never the next one. Change only the files the task names. Do not refactor, reformat, rename or "improve" anything else.
 - No new comments, console.log lines, sample data or placeholders.
 - If the task is unclear, or needs a file you weren't given, change nothing and report BLOCKED.
+- If the code already does the task, change nothing and report DONE with `Changed: none` and `Issues: already built`.
 - After editing script.js, run `node --check script.js`.
 
 ## Finish every session with these steps, in order, before you reply
