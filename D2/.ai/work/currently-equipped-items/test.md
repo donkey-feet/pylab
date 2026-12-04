@@ -27,3 +27,17 @@ You check:
 All as expected → the task passes. Anything else → start a Diagnose session with what you saw.
 Next: Task 2
 Status: FAIL
+
+# Test: Task 1, attempt 2
+- [PASS] The stray `await loadProfile();` call (and its comment) is gone from `showUser()`; `grep loadProfile script.js` finds no references — diagnosis Fix applied exactly.
+- [PASS] `showUser()` now ends with `select.hidden = false;`; diff shows only the 2-line deletion, nothing else changed.
+- [PASS] All attempt-1 PASS checks still hold (index.html elements, option values/labels, cross save label, preselect order, `currentAccount`, `signOut()` and storage cleanup).
+- [PASS] `node --check script.js` passes.
+Console errors: UNTESTED (no browser tools available in this session)
+You check:
+1. Push with Sync Changes, wait 2 minutes, then open https://donkey-feet.github.io/pylab/D2/index.html
+2. Click "Sign in with Bungie" and complete the Bungie sign-in
+   Expected: below your name a dropdown appears listing all your Destiny accounts (any cross-saved one labelled "(cross save: inactive)"), with your primary or last-used account preselected; no error shown; no character sections yet (those come in Task 2).
+All as expected → the task passes. Anything else → start a Diagnose session with what you saw.
+Next: Task 2
+Status: NEEDS YOU
