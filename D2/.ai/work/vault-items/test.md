@@ -1,3 +1,14 @@
+# Diagnosis: Task 1
+Cause: The builder appended a second `signOut()` at the end of `script.js` (line 483) instead of editing the original at line 179 to add the `#vault` clearing, leaving a dead duplicate function and a missing trailing newline.
+Evidence: `script.js:179` (original `signOut`, no `#vault` line) vs `script.js:483` (appended duplicate, has `#vault` line); `node --check script.js` parses but the original is shadowed at runtime; `git diff` shows the append added after `getManifest` with no newline before EOF.
+Fix:
+- In `script.js`, add `document.getElementById('vault').replaceChildren();` after the existing `document.getElementById('characters').replaceChildren();` line inside the original `signOut()` at line 179.
+- Delete the duplicated `signOut()` function at the end of the file (the one that was appended after `getManifest`).
+- Ensure the file ends with a single trailing newline after the closing `}` of `getManifest`.
+- Verify: `grep -c "function signOut" script.js` returns exactly 1; `node --check script.js` passes.
+NEEDS CHECK: none
+Status: READY
+
 # Test: Task 1, attempt 1 (user checks)
 User confirmed all "You check" steps on the live page pass: Vault section renders one card per vault armor/weapon (icon, name, tier, power where present), account switch re-renders it, and Sign out empties it.
 Status: PASS
