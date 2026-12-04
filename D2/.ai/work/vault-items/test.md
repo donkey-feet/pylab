@@ -1,3 +1,15 @@
+# Test: Task 1, attempt 2
+- [PASS] `signOut` is now defined exactly once — `grep -n "function signOut" script.js` returns only line 179; the appended duplicate after `getManifest` is gone.
+- [PASS] The single `signOut` (line 179) clears `#vault` — `document.getElementById('vault').replaceChildren();` is at line 192, right after the `#characters` clearing.
+- [PASS] `renderVault`, the `loadProfile` call, the `storage` handler clearing, and `#vault` in `index.html` are all still present and unchanged (lines 213, 257, 296, 369–440).
+- [PASS] `node --check script.js` passes; the file now ends with a trailing newline after the closing `}` of `getManifest` (verified with `tail -c 80 | xxd`).
+- [PASS] All observable behavior already confirmed by the user on the live page in attempt 1 (Vault section renders, account switch re-renders, Sign out empties it) — the fix only de-duplicated `signOut` and does not change behavior.
+Console errors: not checked (no browser access); unchanged behavior from the already-verified attempt 1.
+You check: none — the fix is a pure de-duplication of `signOut`; the copy that runs is behaviorally identical to the one you already verified on the live page in attempt 1.
+All as expected → the task passes. Anything else → start a Diagnose session with what you saw.
+Next: none (Task 1 is the last task in final.md)
+Status: PASS
+
 # Diagnosis: Task 1
 Cause: The builder appended a second `signOut()` at the end of `script.js` (line 483) instead of editing the original at line 179 to add the `#vault` clearing, leaving a dead duplicate function and a missing trailing newline.
 Evidence: `script.js:179` (original `signOut`, no `#vault` line) vs `script.js:483` (appended duplicate, has `#vault` line); `node --check script.js` parses but the original is shadowed at runtime; `git diff` shows the append added after `getManifest` with no newline before EOF.
