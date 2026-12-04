@@ -1,3 +1,17 @@
+# Test: Task 4, attempt 1
+- [PASS] `#account-select` `change` handler added in script.js (line ~225): splits `select.value` on `:`, sets `currentAccount = { membershipId: parts[0], membershipType: Number(parts[1]) }`, saves it to `localStorage` `bungie_account` as JSON, calls `loadProfile()` — seen in file.
+- [PASS] `loadProfile()` itself clears `#characters` and `#error`, captures `const account = currentAccount`, and ignores a stale load via the `currentAccount !== account` checks — so the un-`await`ed call from the handler is safe (matches the task: "it clears `#characters` and `#error` itself and ignores a stale load").
+- [PASS] Membership ID kept as a string (`parts[0]`), `membershipType` converted with `Number(parts[1])` — seen in file.
+- [PASS] `node --check script.js` passes.
+Console errors: UNTESTED (no browser tools available in this session)
+You check:
+1. Push with Sync Changes, wait 2 minutes, then open https://donkey-feet.github.io/pylab/D2/index.html
+2. Click "Sign in with Bungie", complete sign-in, then choose a different account in the account dropdown (if you have more than one Destiny account)
+   Expected: the character sections below the dropdown are replaced with the newly chosen account's characters and equipped-item cards (a brief blank/error is fine while it loads); refresh the page and the account you picked is still preselected. If you only have one account, refresh instead and confirm the same account is still preselected — switching with one account only confirms nothing is broken.
+All as expected → the task passes. Anything else → start a Diagnose session with what you saw.
+Next: none (Task 4 is the last task in final.md)
+Status: NEEDS YOU
+
 # Test: Task 3, attempt 1 (no builder run — code already landed in commit f098322 "Build currently-equipped-items task 2 (includes task 3)", fixed by reviewer per build.md; testing directly)
 - [PASS] `getManifest(itemHash)`: returns parsed JSON from `localStorage` key `manifest_<itemHash>` if present — seen in file.
 - [PASS] `getManifest`: GET `https://www.bungie.net/Platform/Destiny2/Manifest/DestinyInventoryItemDefinition/<itemHash>/` with only `X-API-Key`; `ErrorCode !== 1` → `throw new Error(data.Message)`; `!data.Response` → `throw new Error('Item definition not found: ' + itemHash)` — seen in file.
