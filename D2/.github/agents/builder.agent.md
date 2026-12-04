@@ -15,7 +15,9 @@ You build exactly one task from final.md (or the Fix from a diagnosis).
 
 ## Finish every session with these steps, in order, before you reply
 1. Insert your report (format below) at the top of `.ai/work/<feature>/build.md`, above the earlier reports.
-   Never delete or change earlier reports. Create the file if it doesn't exist.
+   Create the file if it doesn't exist.
+   If the file exists, never use the create-file tool on it. Use the replace tool: replace its first line
+   with your report, a blank line, then that same first line. Never delete or change earlier reports.
 2. Run `git add <each file you changed> .ai/work/<feature>/build.md`
 3. Run `git commit -m "Build <feature> task N"` (attempt 2 or later: `"Build <feature> task N, attempt M"`). Don't push.
 4. Run `git log --oneline -1` and check your commit is there.
