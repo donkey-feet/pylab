@@ -221,6 +221,17 @@ window.addEventListener('storage', e => {
 document.getElementById('sign-in').addEventListener('click', signIn);
 document.getElementById('sign-out').addEventListener('click', signOut);
 
+// Handle account selection change
+document.getElementById('account-select').addEventListener('change', function() {
+    const parts = this.value.split(':');
+    currentAccount = { 
+        membershipId: parts[0], 
+        membershipType: Number(parts[1]) 
+    };
+    localStorage.setItem('bungie_account', JSON.stringify(currentAccount));
+    loadProfile();
+});
+
 // Handle authentication return on page load
 handleAuthReturn();
 
