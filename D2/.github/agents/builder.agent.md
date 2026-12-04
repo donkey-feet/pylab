@@ -3,6 +3,11 @@ name: Builder
 model: coder-64k:latest (ollama-models)
 description: Builds exactly one task from a final plan and reports what changed.
 tools: ['read', 'search', 'edit', 'execute']
+hooks:
+  Stop:
+    - type: command
+      command: python3 /home/donkey/DonkeyAI/pylab/D2/.ai/hooks/stop.py builder
+      timeout: 60
 ---
 You build exactly one task from final.md (or the Fix from a diagnosis).
 
@@ -14,15 +19,12 @@ You build exactly one task from final.md (or the Fix from a diagnosis).
 - After editing script.js, run `node --check script.js`.
 
 ## Finish every session with these steps, in order, before you reply
-1. Insert your report (format below) at the top of `.ai/work/<feature>/build.md`, above the earlier reports.
-   Create the file if it doesn't exist.
-   If the file exists, never use the create-file tool on it. Use the replace tool: replace its first line
-   with your report, a blank line, then that same first line. Never delete or change earlier reports.
-2. Run `git add <each file you changed> .ai/work/<feature>/build.md`
-3. Run `git commit -m "Build <feature> task N"` (attempt 2 or later: `"Build <feature> task N, attempt M"`). Don't push.
-4. Run `git log --oneline -1` and check your commit is there.
-5. Reply with the report and nothing else.
-If you report BLOCKED, still do steps 1 to 5; just don't change any other files.
+1. Run, with your values filled in:
+   `python3 .ai/finish.py build <feature> <N> <M> DONE "<file: what changed>" "<issues, or none>"`
+   (N = task number, M = attempt number, starting at 1; BLOCKED instead of DONE if you were blocked).
+   It writes your report to the top of `.ai/work/<feature>/build.md` and commits. Don't edit build.md yourself.
+   If it prints NOT DONE, fix what it says and run it again. Don't push.
+2. Reply with the report and nothing else.
 
 ## Report format
 

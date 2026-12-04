@@ -95,6 +95,8 @@ Start a fresh session for every step. Lean on the local models; the cloud is for
    `Status: READY` → copy `plan.md` to `final.md`.
 3. Builder (`coder-64k`) does one task, commits, reports in `build.md`.
    Or planner Mode 4 ("Do Task N") runs the Builder as a subagent, then tests it: steps 3 and 4 in one chat.
+   Or planner Mode 5 ("Run <feature>") does steps 3 to 5 for every task in one chat, pausing for your checks.
+   Reports and commits go through `python3 .ai/finish.py`; a Stop hook (`.ai/hooks/stop.py`) commits anything left over.
 4. Planner (Mode 2) tests it → `test.md`. `NEEDS YOU` → you do the "You check" list.
 5. FAIL → planner (Mode 3) diagnoses → builder retries.
    Second failure, or `ESCALATE` → cloud reviewer diagnoses → builder.
