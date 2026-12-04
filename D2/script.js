@@ -189,6 +189,7 @@ function signOut() {
     select.hidden = true;
     
     document.getElementById('characters').replaceChildren();
+    document.getElementById('vault').replaceChildren();
     
     currentAccount = null;
 }
@@ -478,22 +479,4 @@ async function getManifest(itemHash) {
     localStorage.setItem(cacheKey, JSON.stringify(manifestData));
     
     return manifestData;
-}
-
-function signOut() {
-    localStorage.removeItem('bungie_session');
-    document.getElementById('user-name').textContent = '';
-    document.getElementById('error').textContent = '';
-    document.getElementById('sign-in').hidden = false;
-    document.getElementById('sign-out').hidden = true;
-    
-    // Clear account dropdown and characters
-    const select = document.getElementById('account-select');
-    select.replaceChildren();
-    select.hidden = true;
-    
-    document.getElementById('characters').replaceChildren();
-    document.getElementById('vault').replaceChildren();
-    
-    currentAccount = null;
 }
