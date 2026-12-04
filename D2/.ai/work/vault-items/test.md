@@ -1,0 +1,21 @@
+# Test: Task 1, attempt 1
+- [PASS] index.html adds `<div id="vault"></div>` after `<div id="characters"></div>` — diff confirms exactly that.
+- [PASS] `renderVault(account)` clears `#vault`, adds `<h2>` "Vault", iterates `profileData.profileInventory.data.items`, skips `def.itemType` not 2/3, builds cards with `createElement`/`textContent`/`src` (icon `'https://www.bungie.net' + def.icon`, name, tier, power from `instances.data[itemInstanceId].primaryStat.value` when present) — matches the task.
+- [PASS] Definitions fetched in parallel with `Promise.all` over unique hashes, then cards built in vault order; `if (currentAccount !== account) return;` after the await — as the task requires.
+- [PASS] `loadProfile()` calls `await renderVault(account)` after `renderEquipment(account)`, and clears `#vault` at its start; `storage` session-removed handler clears `#vault` — matches the task.
+- [FAIL] `signOut()` clears `#vault` — functionally yes (the appended copy at the end of the file wins at runtime and includes `document.getElementById('vault').replaceChildren()`), but the builder appended a **duplicate `signOut` at the end of script.js** instead of editing the one at line 179; the original still lacks the vault clearing. `script.js` also lost its trailing newline. Violates the "smallest change" rule and leaves dead confusing code; should be cleaned up in the fix round.
+- [UNTESTED] Vault section visible after sign-in, one card per vault armor/weapon — no browser tools here; needs the live page.
+- [UNTESTED] Account switch re-renders the Vault section; sign-out empties it — no browser tools here; needs the live page.
+- [PASS] No sample or fake data added; `getManifest` errors still flow to the `catch` in `loadProfile` → `#error` — verified in code.
+Console errors: not checked (no browser access).
+You check:
+1. Push with Sync Changes, wait 2 minutes, then open https://donkey-feet.github.io/pylab/D2/index.html
+2. Click "Sign in with Bungie" and complete the login.
+   Expected: below the three character sections there is a "Vault" section with a card (icon, name, tier, power level where present) for each vault armor and weapon, and no ghost, sparrow, ship or other non-armor/weapon cards.
+3. Pick a different account in the account dropdown.
+   Expected: the Vault section is replaced with that account's vault items.
+4. Click "Sign out".
+   Expected: the Vault section and the character sections are empty.
+All as expected → the task passes (still request a cleanup of the duplicated `signOut` before the next task). Anything else → start a Diagnose session with what you saw.
+Next: none (Task 1 is the last task in final.md)
+Status: NEEDS YOU
