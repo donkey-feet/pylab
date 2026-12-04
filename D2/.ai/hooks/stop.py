@@ -45,9 +45,7 @@ if not active:
         steps.append(f"python3 .ai/finish.py test {feature} <task>   (or: diagnose {feature} <task>, or: plan {feature})")
     reason = ("You are not finished: these files are not committed: " + ", ".join(changed)
               + ". Run this now, then reply with your report: " + " ; ".join(steps))
-    if name == "SubagentStop":
-        reply({"decision": "block", "reason": reason})
-    reply({"hookSpecificOutput": {"hookEventName": "Stop", "decision": "block", "reason": reason}})
+    reply({"hookSpecificOutput": {"hookEventName": name, "decision": "block", "reason": reason}})
 
 if code:
     build = ROOT / ".ai/work" / feature / "build.md"
