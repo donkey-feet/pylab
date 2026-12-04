@@ -2,6 +2,9 @@ const API_KEY = 'a9f4c23a44744d78ac61aa7e0afcd815';
 const CLIENT_ID = '42903';
 
 let currentAccount = null;
+let profileData = null;
+
+const CLASS_NAMES = ['Titan', 'Hunter', 'Warlock'];
 
 function getSession() {
     const sessionStr = localStorage.getItem('bungie_session');
@@ -97,6 +100,9 @@ async function showUser() {
     
     // Show the account dropdown
     select.hidden = false;
+    
+    // Load profile data for the selected account
+    await loadProfile();
 }
 
 async function exchangeCode(code) {
@@ -225,3 +231,157 @@ window.addEventListener('load', () => {
         showUser();
     }
 });
+
+async function loadProfile() {
+    const session = getSession();
+    if (!session || !currentAccount) return;
+    
+    const account = currentAccount;
+    
+    // Clear error and characters display
+    document.getElementById('error').textContent = '';
+    document.getElementById('characters').replaceChildren();
+    
+    try {
+        const response = await fetch('https://www.bungie.net/Platform/Destiny2/' + account.membershipType + '/Profile/' + account.membershipId + '/?components=102,200,201,205,300', { 
+            headers: { 
+                'X-API-Key': API_KEY, 
+                'Authorization': 'Bearer ' + session.accessToken 
+            } 
+        });
+        
+        const data = await response.json();
+        
+        if (data.ErrorCode !== 1) {
+            document.getElementById('error').textContent = data.Message;
+            return;
+        }
+        
+        // If user switched accounts meanwhile, stop
+        if (currentAccount !== account) {
+            return;
+        }
+        
+        profileData = data.Response;
+        
+        // Create character sections
+        for (const [characterId, character] of Object.entries(profileData.characters.data)) {
+            const section = document.createElement('section');
+            section.dataset.characterId = characterId;
+            
+            const h2 = document.createElement('h2');
+            h2.textContent = CLASS_NAMES[character.classType] + ' ' + character.light;
+            section.appendChild(h2);
+            
+            document.getElementById('characters').appendChild(section);
+        }
+        
+        // Render equipment for the characters
+        await renderEquipment(account);
+    } catch (err) {
+        document.getElementById('error').textContent = err.message;
+    }
+}
+
+async function renderEquipment(account) {
+    if (!profileData) return;
+    
+    const characterSections = document.querySelectorAll('#characters section');
+    
+    for (const section of characterSections) {
+        const characterId = section.dataset.characterId;
+        
+        // Get the equipped items for this character
+        const characterEquipment = profileData.characterEquipment.data[characterId];
+        if (!characterEquipment || !characterEquipment.items) continue;
+        
+        const equippedItems = characterEquipment.items;
+        
+        // Get manifest data for each item
+        const defs = await Promise.all(equippedItems.map(async (item) => {
+            return await getManifest(item.itemHash);
+        }));
+        
+        // If user switched accounts meanwhile, stop
+        if (currentAccount !== account) {
+            return;
+        }
+        
+        // Create cards for each equipped item
+        for (let i = 0; i < equippedItems.length; i++) {
+            const item = equippedItems[i];
+            const def = defs[i];
+            
+            if (def.itemType !== 2 && def.itemType !== 3) continue;
+            
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            
+            // Create image
+            const img = document.createElement('img');
+            img.src = 'https://www.bungie.net' + def.icon;
+            img.alt = def.name;
+            card.appendChild(img);
+            
+            // Create name div
+            const nameDiv = document.createElement('div');
+            nameDiv.textContent = def.name;
+            card.appendChild(nameDiv);
+            
+            // Create tier div
+            const tierDiv = document.createElement('div');
+            tierDiv.textContent = def.tier;
+            card.appendChild(tierDiv);
+            
+            // Create power level div if available
+            const instanceData = profileData.itemComponents.instances.data[item.itemInstanceId];
+            if (instanceData && instanceData.primaryStat) {
+                const powerDiv = document.createElement('div');
+                powerDiv.textContent = instanceData.primaryStat.value;
+                card.appendChild(powerDiv);
+            }
+            
+            section.appendChild(card);
+        }
+    }
+}
+
+async function getManifest(itemHash) {
+    const cacheKey = 'manifest_' + itemHash;
+    
+    // Check if already cached
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+        return JSON.parse(cached);
+    }
+    
+    // Fetch from API
+    const response = await fetch('https://www.bungie.net/Platform/Destiny2/Manifest/DestinyInventoryItemDefinition/' + itemHash + '/', { 
+        headers: { 'X-API-Key': API_KEY } 
+    });
+    
+    const data = await response.json();
+    
+    if (data.ErrorCode !== 1) {
+        throw new Error(data.Message);
+    }
+    
+    // Handle case where definition is not found
+    if (!data.Response) {
+        throw new Error('Item definition not found: ' + itemHash);
+    }
+    
+    const r = data.Response;
+    
+    // Cache only the fields we need
+    const manifestData = {
+        name: r.displayProperties.name,
+        icon: r.displayProperties.icon,
+        tier: r.inventory.tierTypeName,
+        itemType: r.itemType
+    };
+    
+    localStorage.setItem(cacheKey, JSON.stringify(manifestData));
+    
+    return manifestData;
+}
