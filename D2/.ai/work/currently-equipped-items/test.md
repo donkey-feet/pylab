@@ -1,3 +1,13 @@
+# Diagnosis: Task 1
+Cause: The builder added the Task 2 step "call `loadProfile()` at the end of `showUser()`" to Task 1, but `loadProfile` does not exist yet, so every `showUser()` run ends in `ReferenceError: loadProfile is not defined`.
+Evidence: script.js:showUser, last line `await loadProfile();` (line 102); `grep loadProfile script.js` finds only that call, no definition. Task 1 in final.md does not ask for this call; Task 2 does.
+Fix:
+- In script.js `showUser()`, delete the last two lines: the comment `// Load profile for the preselected account` and `await loadProfile();`. Leave everything else in `showUser()` as it is; `showUser()` then ends with `select.hidden = false;`.
+- Change nothing else. Task 2 adds the `loadProfile()` call together with the function.
+- Run `node --check script.js`.
+NEEDS CHECK: none
+Status: READY
+
 # Test: Task 1, attempt 1
 - [PASS] index.html has `<select id="account-select" hidden>` after `#user-name` — seen in diff.
 - [PASS] index.html has `<div id="characters"></div>` after `#error` — seen in diff.
