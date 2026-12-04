@@ -209,6 +209,7 @@ window.addEventListener('storage', e => {
             select.hidden = true;
             
             document.getElementById('characters').replaceChildren();
+            document.getElementById('vault').replaceChildren();
             
             currentAccount = null;
         } else {
@@ -252,6 +253,7 @@ async function loadProfile() {
     // Clear error and characters display
     document.getElementById('error').textContent = '';
     document.getElementById('characters').replaceChildren();
+    document.getElementById('vault').replaceChildren();
     
     try {
         const response = await fetch('https://www.bungie.net/Platform/Destiny2/' + account.membershipType + '/Profile/' + account.membershipId + '/?components=102,200,201,205,300', { 
@@ -289,6 +291,9 @@ async function loadProfile() {
         
         // Render equipment for the characters
         await renderEquipment(account);
+        
+        // Render vault items
+        await renderVault(account);
     } catch (err) {
         document.getElementById('error').textContent = err.message;
     }
@@ -357,6 +362,84 @@ async function renderEquipment(account) {
     }
 }
 
+async function renderVault(account) {
+    if (!profileData) return;
+    
+    // Clear the vault display
+    const vaultElement = document.getElementById('vault');
+    vaultElement.replaceChildren();
+    
+    // Add vault heading
+    const h2 = document.createElement('h2');
+    h2.textContent = 'Vault';
+    vaultElement.appendChild(h2);
+    
+    // Get all vault items (component 102)
+    const vaultItems = profileData.profileInventory.data.items;
+    
+    if (!vaultItems || vaultItems.length === 0) {
+        return;
+    }
+    
+    // Collect unique item hashes to fetch definitions
+    const itemHashes = [...new Set(vaultItems.map(item => item.itemHash))];
+    
+    // Fetch all definitions in parallel
+    const defs = await Promise.all(itemHashes.map(async (hash) => {
+        return await getManifest(hash);
+    }));
+    
+    // Create a hash map for quick lookup
+    const defMap = {};
+    for (let i = 0; i < itemHashes.length; i++) {
+        defMap[itemHashes[i]] = defs[i];
+    }
+    
+    // If user switched accounts meanwhile, stop
+    if (currentAccount !== account) {
+        return;
+    }
+    
+    // Build cards for each vault item
+    for (const item of vaultItems) {
+        const def = defMap[item.itemHash];
+        
+        // Skip non-armor and non-weapon items
+        if (def.itemType !== 2 && def.itemType !== 3) {
+            continue;
+        }
+        
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        
+        // Create image
+        const img = document.createElement('img');
+        img.src = 'https://www.bungie.net' + def.icon;
+        img.alt = def.name;
+        card.appendChild(img);
+        
+        // Create name div
+        const nameDiv = document.createElement('div');
+        nameDiv.textContent = def.name;
+        card.appendChild(nameDiv);
+        
+        // Create tier div
+        const tierDiv = document.createElement('div');
+        tierDiv.textContent = def.tier;
+        card.appendChild(tierDiv);
+        
+        // Create power level div if available
+        const instanceData = profileData.itemComponents.instances.data[item.itemInstanceId];
+        if (instanceData && instanceData.primaryStat) {
+            const powerDiv = document.createElement('div');
+            powerDiv.textContent = instanceData.primaryStat.value;
+            card.appendChild(powerDiv);
+        }
+        
+        vaultElement.appendChild(card);
+    }
+}
+
 async function getManifest(itemHash) {
     const cacheKey = 'manifest_' + itemHash;
     
@@ -395,4 +478,22 @@ async function getManifest(itemHash) {
     localStorage.setItem(cacheKey, JSON.stringify(manifestData));
     
     return manifestData;
+}
+
+function signOut() {
+    localStorage.removeItem('bungie_session');
+    document.getElementById('user-name').textContent = '';
+    document.getElementById('error').textContent = '';
+    document.getElementById('sign-in').hidden = false;
+    document.getElementById('sign-out').hidden = true;
+    
+    // Clear account dropdown and characters
+    const select = document.getElementById('account-select');
+    select.replaceChildren();
+    select.hidden = true;
+    
+    document.getElementById('characters').replaceChildren();
+    document.getElementById('vault').replaceChildren();
+    
+    currentAccount = null;
 }
