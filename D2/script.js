@@ -97,9 +97,6 @@ async function showUser() {
     
     // Show the account dropdown
     select.hidden = false;
-    
-    // Load profile for the preselected account
-    await loadProfile();
 }
 
 async function exchangeCode(code) {
