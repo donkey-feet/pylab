@@ -1,3 +1,7 @@
+# Test: Task 1, attempt 1 (user checks)
+User confirmed all "You check" steps on the live page pass: Vault section renders one card per vault armor/weapon (icon, name, tier, power where present), account switch re-renders it, and Sign out empties it.
+Status: PASS
+
 # Test: Task 1, attempt 1
 - [PASS] index.html adds `<div id="vault"></div>` after `<div id="characters"></div>` — diff confirms exactly that.
 - [PASS] `renderVault(account)` clears `#vault`, adds `<h2>` "Vault", iterates `profileData.profileInventory.data.items`, skips `def.itemType` not 2/3, builds cards with `createElement`/`textContent`/`src` (icon `'https://www.bungie.net' + def.icon`, name, tier, power from `instances.data[itemInstanceId].primaryStat.value` when present) — matches the task.
